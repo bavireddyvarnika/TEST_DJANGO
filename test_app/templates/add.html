@@ -11,3 +11,24 @@
     </form>
 </body>
 </html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Books</title>
+</head>
+<body>
+    <h1>All Books</h1>
+
+    {% for book in object_list %}
+        <ul>
+            <li><strong>Title:</strong> {{ book.title }}</li>
+            <li><strong>Subtitle:</strong> {{ book.subtitle }}</li>
+            <li><strong>Author:</strong> {{ book.author }}</li>
+            <li><strong>ISBN:</strong> {{ book.isbn }}</li>
+        </ul>
+    {% empty %}
+        <p>No books found.</p>
+    {% endfor %}
+</body>
+</html>

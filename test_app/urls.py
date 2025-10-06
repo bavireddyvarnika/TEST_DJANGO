@@ -1,14 +1,19 @@
 # from django.urls import path
-# from .views import hello_world
+# # from .views import hello_world
 
 # urlpatterns = [
-#     # path('hello/', hello_world),
-#     path('', hello_world),   
+#     path('', hello_world, name='home'),
+# ]
+# from django.urls import path
+# from .views import BookListView  
+
+# urlpatterns = [
+#     path("", BookListView.as_view(), name="home"),  
 # ]
 from django.urls import path
-from .views import hello_world_post, csrf_token_view
+from .views import PostList, PostDetail
 
 urlpatterns = [
-    path("hello-post/", hello_world_post),   # POST API
-    path("csrf-token/", csrf_token_view),    # Endpoint to fetch CSRF token
+    path("posts/", PostList.as_view(), name="post-list"),
+    path("posts/<int:pk>/", PostDetail.as_view(), name="post-detail"),
 ]
